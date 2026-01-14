@@ -1,0 +1,204 @@
+ai_effects:
+  bug_risk_multiplier: 1.2
+  speed_gain: 0.25
+  verification_risk_reduction: 0.2
+  verification_speed_penalty: 0.15
+collaboration:
+  conflict_base_prob: 0.1
+  conflict_resolution_cost_mean: 2.0
+  conflict_resolution_cost_std: 0.5
+  help_response_delay_mean: 1.0
+  help_response_delay_std: 0.3
+  review_time_mean: 1.5
+  review_time_std: 0.5
+dependency:
+  avg_dependencies: 1.2
+  generation_algorithm: level_based
+  max_depth: 6
+developer_attributes:
+  ai_proficiency:
+    clip_max: 1.0
+    clip_min: 0.0
+    params:
+      mean: 0.5
+      std: 0.18
+    type: normal
+  ai_risk_tolerance:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 3
+    type: beta
+  ai_usage_rate:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 2
+    type: beta
+  comm_efficiency:
+    clip_max: 1.0
+    clip_min: 0.0
+    params:
+      mean: 0.55
+      std: 0.15
+    type: normal
+  context_switch_cost:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 4
+    type: beta
+  experience_years:
+    clip_max: null
+    clip_min: null
+    params:
+      high: 10
+      low: 0
+    type: uniform
+  fatigue_initial:
+    clip_max: null
+    clip_min: null
+    params:
+      value: 0.1
+    type: constant
+  help_giving:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 2
+    type: beta
+  help_seeking:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 2
+    type: beta
+  learning_rate:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 6
+    type: beta
+  pairing_tendency:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 3
+    type: beta
+  prompt_quality:
+    clip_max: 1.0
+    clip_min: 0.0
+    params:
+      mean: 0.5
+      std: 0.15
+    type: normal
+  review_strictness:
+    clip_max: 1.0
+    clip_min: 0.0
+    params:
+      mean: 0.55
+      std: 0.15
+    type: normal
+  skill_domain:
+    clip_max: 1.0
+    clip_min: 0.0
+    params:
+      mean: 0.55
+      std: 0.15
+    type: normal
+  skill_general:
+    clip_max: 1.0
+    clip_min: 0.0
+    params:
+      mean: 0.6
+      std: 0.12
+    type: normal
+  skill_testing:
+    clip_max: 1.0
+    clip_min: 0.0
+    params:
+      mean: 0.5
+      std: 0.15
+    type: normal
+  verification_rigor:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 3
+    type: beta
+experiment_name: baseline
+network:
+  ba_m: 3
+  er_p: 0.3
+  latency_mean: 0.3
+  latency_std: 0.1
+  org_inter_team_prob: 0.1
+  org_team_size: 6
+  org_teams: 5
+  trust_weight_mean: 0.5
+  trust_weight_std: 0.15
+  type: watts_strogatz
+  ws_beta: 0.2
+  ws_k: 6
+num_developers: 30
+num_steps: 100
+num_tasks: 200
+output_dir: results
+policies:
+  ai_usage: adaptive
+  help: network_based
+  integration: standard
+  review: standard
+  task_selection: pull_based
+run_id: null
+save_format: both
+save_step_data: true
+seed: 42
+task_attributes:
+  bug_base_prob:
+    clip_max: null
+    clip_min: null
+    params:
+      value: 0.08
+    type: constant
+  complexity:
+    clip_max: null
+    clip_min: null
+    params:
+      left: 1
+      mode: 4
+      right: 10
+    type: triangular
+  num_modules: 8
+  review_required_prob: 0.7
+  rework_multiplier:
+    clip_max: null
+    clip_min: null
+    params:
+      categories:
+      - 1
+      - 2
+      - 3
+      - 4
+      weights:
+      - 0.5
+      - 0.3
+      - 0.15
+      - 0.05
+    type: categorical
+  test_required_prob: 0.6
+  uncertainty:
+    clip_max: null
+    clip_min: null
+    params:
+      a: 2
+      b: 4
+    type: beta

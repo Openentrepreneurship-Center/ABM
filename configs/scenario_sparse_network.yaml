@@ -1,0 +1,67 @@
+# =============================================================================
+# 시나리오: Sparse Network (희소 협업 네트워크)
+# =============================================================================
+# 개발자 간 연결이 적은 네트워크 (낮은 협업 밀도)
+# 예상: 질문/도움 감소, 독립적 작업 증가
+
+num_steps: 300
+seed: 42
+num_developers: 30
+num_tasks: 200
+
+experiment_name: "sparse_network"
+output_dir: "results"
+save_step_data: true
+save_format: "both"
+
+# 희소 네트워크 설정
+network:
+  type: "erdos_renyi"
+  er_p: 0.15  # 낮은 연결 확률 (기본 0.3)
+  
+  # 엣지 속성
+  trust_weight_mean: 0.4  # 낮은 신뢰도
+  trust_weight_std: 0.15
+  latency_mean: 0.5  # 높은 지연
+  latency_std: 0.15
+
+# 협업 비용 증가
+collaboration:
+  review_time_mean: 2.0  # 리뷰 시간 증가
+  review_time_std: 0.7
+  help_response_delay_mean: 2.0  # 응답 지연 증가
+  help_response_delay_std: 0.5
+  conflict_base_prob: 0.15  # 충돌 확률 증가
+  conflict_resolution_cost_mean: 3.0
+  conflict_resolution_cost_std: 0.8
+
+# 개발자 속성: 협업 효율 감소
+developer_attributes:
+  comm_efficiency:
+    type: "normal"
+    params:
+      mean: 0.40
+      std: 0.15
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  help_seeking:
+    type: "beta"
+    params:
+      a: 2
+      b: 4  # 도움 요청 감소
+  
+  help_giving:
+    type: "beta"
+    params:
+      a: 2
+      b: 4
+
+# 정책
+policies:
+  task_selection: "pull_based"
+  ai_usage: "adaptive"
+  review: "standard"
+  help: "random"  # 네트워크 약하므로 랜덤
+  integration: "standard"
+

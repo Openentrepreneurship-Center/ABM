@@ -1,0 +1,62 @@
+# =============================================================================
+# 시나리오: High-AI Low-Verify (높은 AI 사용, 낮은 검증)
+# =============================================================================
+# AI를 많이 사용하지만 검증을 거의 하지 않는 시나리오
+# 예상: 속도 증가, 결함 증가
+
+num_steps: 300
+seed: 42
+num_developers: 30
+num_tasks: 200
+
+experiment_name: "high_ai_low_verify"
+output_dir: "results"
+save_step_data: true
+save_format: "both"
+
+# AI 사용 관련 속성 조정
+developer_attributes:
+  # AI 많이 사용
+  ai_usage_rate:
+    type: "beta"
+    params:
+      a: 5  # 높은 AI 사용률
+      b: 2
+  
+  ai_proficiency:
+    type: "normal"
+    params:
+      mean: 0.60
+      std: 0.15
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  # 낮은 검증
+  verification_rigor:
+    type: "beta"
+    params:
+      a: 1  # 낮은 검증 강도
+      b: 4
+  
+  # 높은 위험 감수
+  ai_risk_tolerance:
+    type: "beta"
+    params:
+      a: 4
+      b: 2
+
+# AI 효과 설정 (공격적)
+ai_effects:
+  speed_gain: 0.30              # 높은 속도 이득
+  bug_risk_multiplier: 1.30     # 높은 결함 리스크
+  verification_speed_penalty: 0.05  # 낮은 검증 비용
+  verification_risk_reduction: 0.10
+
+# 정책: 공격적 AI 사용
+policies:
+  task_selection: "pull_based"
+  ai_usage: "aggressive"
+  review: "lenient"  # 관대한 리뷰
+  help: "network_based"
+  integration: "standard"
+

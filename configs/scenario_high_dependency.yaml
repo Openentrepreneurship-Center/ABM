@@ -1,0 +1,85 @@
+# =============================================================================
+# 시나리오: High Dependency (높은 의존성)
+# =============================================================================
+# 태스크 간 의존성이 깊고 많은 프로젝트
+# 예상: 블로킹 증가, 리드타임 증가, 병렬화 어려움
+
+num_steps: 400  # 더 긴 시간 필요
+seed: 42
+num_developers: 30
+num_tasks: 200
+
+experiment_name: "high_dependency"
+output_dir: "results"
+save_step_data: true
+save_format: "both"
+
+# 높은 의존성 설정
+dependency:
+  avg_dependencies: 2.5  # 평균 의존성 증가 (기본 1.2)
+  max_depth: 10  # 더 깊은 의존성 (기본 6)
+  generation_algorithm: "level_based"
+
+# 태스크 속성: 복잡도 증가
+task_attributes:
+  complexity:
+    type: "triangular"
+    params:
+      left: 2
+      mode: 6  # 평균 복잡도 증가
+      right: 10
+  
+  uncertainty:
+    type: "beta"
+    params:
+      a: 3
+      b: 4  # 약간 높은 불확실성
+  
+  # 더 많은 리뷰/테스트 필요
+  review_required_prob: 0.85
+  test_required_prob: 0.75
+  num_modules: 6  # 적은 모듈 수 (더 많은 충돌)
+
+# 네트워크: 조직 계층 (계층적 의사소통)
+network:
+  type: "org_hierarchy"
+  org_teams: 5
+  org_team_size: 6
+  org_inter_team_prob: 0.15
+
+# 협업 비용
+collaboration:
+  review_time_mean: 2.0
+  review_time_std: 0.6
+  help_response_delay_mean: 1.5
+  help_response_delay_std: 0.4
+  conflict_base_prob: 0.15  # 높은 충돌
+  conflict_resolution_cost_mean: 2.5
+  conflict_resolution_cost_std: 0.6
+
+# 개발자 속성
+developer_attributes:
+  # 높은 도메인 스킬 필요
+  skill_domain:
+    type: "normal"
+    params:
+      mean: 0.60
+      std: 0.12
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  # 컨텍스트 스위칭 비용 증가
+  context_switch_cost:
+    type: "beta"
+    params:
+      a: 3
+      b: 3  # 더 높은 스위칭 비용
+
+# 정책
+policies:
+  task_selection: "manager_assign"  # 매니저 할당 (의존성 관리)
+  ai_usage: "adaptive"
+  review: "strict"  # 엄격한 리뷰 (의존성 영향 최소화)
+  help: "skill_based"  # 스킬 기반 도움
+  integration: "strict"  # 엄격한 통합
+

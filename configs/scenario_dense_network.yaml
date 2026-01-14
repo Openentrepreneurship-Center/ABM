@@ -1,0 +1,74 @@
+# =============================================================================
+# 시나리오: Dense Network (밀집 협업 네트워크)
+# =============================================================================
+# 개발자 간 연결이 많은 네트워크 (높은 협업 밀도)
+# 예상: 질문/도움 증가, 지식 공유 활발
+
+num_steps: 300
+seed: 42
+num_developers: 30
+num_tasks: 200
+
+experiment_name: "dense_network"
+output_dir: "results"
+save_step_data: true
+save_format: "both"
+
+# 밀집 네트워크 설정
+network:
+  type: "watts_strogatz"
+  ws_k: 10  # 높은 연결 수 (기본 6)
+  ws_beta: 0.3
+  
+  # 엣지 속성
+  trust_weight_mean: 0.65  # 높은 신뢰도
+  trust_weight_std: 0.12
+  latency_mean: 0.15  # 낮은 지연
+  latency_std: 0.08
+
+# 협업 비용 감소
+collaboration:
+  review_time_mean: 1.0  # 빠른 리뷰
+  review_time_std: 0.3
+  help_response_delay_mean: 0.5  # 빠른 응답
+  help_response_delay_std: 0.2
+  conflict_base_prob: 0.08  # 충돌 확률 감소
+  conflict_resolution_cost_mean: 1.5
+  conflict_resolution_cost_std: 0.4
+
+# 개발자 속성: 협업 효율 증가
+developer_attributes:
+  comm_efficiency:
+    type: "normal"
+    params:
+      mean: 0.70
+      std: 0.12
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  help_seeking:
+    type: "beta"
+    params:
+      a: 4  # 도움 요청 증가
+      b: 2
+  
+  help_giving:
+    type: "beta"
+    params:
+      a: 4
+      b: 2
+  
+  pairing_tendency:
+    type: "beta"
+    params:
+      a: 3
+      b: 2  # 페어링 증가
+
+# 정책
+policies:
+  task_selection: "pull_based"
+  ai_usage: "adaptive"
+  review: "standard"
+  help: "network_based"
+  integration: "standard"
+

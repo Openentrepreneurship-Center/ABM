@@ -1,0 +1,240 @@
+# =============================================================================
+# Mesa ABM 시뮬레이션 기본 설정 (Base Configuration)
+# =============================================================================
+# 이 파일은 시뮬레이션의 기본값을 정의합니다.
+# 모든 파라미터는 여기서 수정 가능하며, 시나리오별 설정 파일에서 override할 수 있습니다.
+
+# -----------------------------------------------------------------------------
+# 기본 시뮬레이션 파라미터
+# -----------------------------------------------------------------------------
+num_steps: 300          # 시뮬레이션 스텝 수
+seed: 42                # 랜덤 시드 (재현성 보장)
+num_developers: 30      # 개발자 수
+num_tasks: 200          # 태스크 수
+
+experiment_name: "baseline"
+output_dir: "results"
+save_step_data: true
+save_format: "both"     # "csv", "parquet", or "both"
+
+# -----------------------------------------------------------------------------
+# 개발자 속성 분포 설정
+# -----------------------------------------------------------------------------
+developer_attributes:
+  # 역량/도메인
+  skill_general:
+    type: "normal"
+    params:
+      mean: 0.60
+      std: 0.12
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  skill_domain:
+    type: "normal"
+    params:
+      mean: 0.55
+      std: 0.15
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  skill_testing:
+    type: "normal"
+    params:
+      mean: 0.50
+      std: 0.15
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  experience_years:
+    type: "uniform"
+    params:
+      low: 0
+      high: 10
+
+  # 커뮤니케이션/협업
+  comm_efficiency:
+    type: "normal"
+    params:
+      mean: 0.55
+      std: 0.15
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  help_seeking:
+    type: "beta"
+    params:
+      a: 2
+      b: 2
+  
+  help_giving:
+    type: "beta"
+    params:
+      a: 2
+      b: 2
+  
+  review_strictness:
+    type: "normal"
+    params:
+      mean: 0.55
+      std: 0.15
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  pairing_tendency:
+    type: "beta"
+    params:
+      a: 2
+      b: 3
+
+  # AI 사용 관련
+  ai_usage_rate:
+    type: "beta"
+    params:
+      a: 2
+      b: 2
+  
+  ai_proficiency:
+    type: "normal"
+    params:
+      mean: 0.50
+      std: 0.18
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  verification_rigor:
+    type: "beta"
+    params:
+      a: 2
+      b: 3
+  
+  prompt_quality:
+    type: "normal"
+    params:
+      mean: 0.50
+      std: 0.15
+    clip_min: 0.0
+    clip_max: 1.0
+  
+  ai_risk_tolerance:
+    type: "beta"
+    params:
+      a: 2
+      b: 3
+
+  # 작업 방식/인지
+  context_switch_cost:
+    type: "beta"
+    params:
+      a: 2
+      b: 4
+  
+  fatigue_initial:
+    type: "constant"
+    params:
+      value: 0.1
+  
+  learning_rate:
+    type: "beta"
+    params:
+      a: 2
+      b: 6
+
+# -----------------------------------------------------------------------------
+# 태스크 속성 분포 설정
+# -----------------------------------------------------------------------------
+task_attributes:
+  complexity:
+    type: "triangular"
+    params:
+      left: 1
+      mode: 4
+      right: 10
+  
+  uncertainty:
+    type: "beta"
+    params:
+      a: 2
+      b: 4
+  
+  bug_base_prob:
+    type: "constant"
+    params:
+      value: 0.08
+  
+  rework_multiplier:
+    type: "categorical"
+    params:
+      categories: [1, 2, 3, 4]
+      weights: [0.5, 0.3, 0.15, 0.05]
+  
+  review_required_prob: 0.70
+  test_required_prob: 0.60
+  num_modules: 8
+
+# -----------------------------------------------------------------------------
+# 의존성 설정
+# -----------------------------------------------------------------------------
+dependency:
+  avg_dependencies: 1.2
+  max_depth: 6
+  generation_algorithm: "level_based"
+
+# -----------------------------------------------------------------------------
+# 네트워크 설정
+# -----------------------------------------------------------------------------
+network:
+  type: "watts_strogatz"
+  
+  # Erdos-Renyi
+  er_p: 0.3
+  
+  # Watts-Strogatz (Small World)
+  ws_k: 6
+  ws_beta: 0.2
+  
+  # Barabasi-Albert (Scale-Free)
+  ba_m: 3
+  
+  # Organizational Hierarchy
+  org_teams: 5
+  org_team_size: 6
+  org_inter_team_prob: 0.1
+  
+  # Edge attributes
+  trust_weight_mean: 0.5
+  trust_weight_std: 0.15
+  latency_mean: 0.3
+  latency_std: 0.1
+
+# -----------------------------------------------------------------------------
+# AI 효과 설정
+# -----------------------------------------------------------------------------
+ai_effects:
+  speed_gain: 0.25              # 최대 25% 속도 증가
+  bug_risk_multiplier: 1.20     # 결함 리스크 20% 증가
+  verification_speed_penalty: 0.15  # 검증으로 인한 최대 15% 속도 감소
+  verification_risk_reduction: 0.20 # 검증으로 인한 리스크 감소
+
+# -----------------------------------------------------------------------------
+# 협업 비용 설정
+# -----------------------------------------------------------------------------
+collaboration:
+  review_time_mean: 1.5
+  review_time_std: 0.5
+  help_response_delay_mean: 1.0
+  help_response_delay_std: 0.3
+  conflict_base_prob: 0.1
+  conflict_resolution_cost_mean: 2.0
+  conflict_resolution_cost_std: 0.5
+
+# -----------------------------------------------------------------------------
+# 정책 설정
+# -----------------------------------------------------------------------------
+policies:
+  task_selection: "pull_based"   # "pull_based" | "manager_assign"
+  ai_usage: "adaptive"           # "conservative" | "aggressive" | "adaptive"
+  review: "standard"             # "standard" | "strict" | "lenient"
+  help: "network_based"          # "network_based" | "random" | "skill_based"
+  integration: "standard"        # "standard" | "strict"
+

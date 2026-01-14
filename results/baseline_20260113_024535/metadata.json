@@ -1,0 +1,22 @@
+{
+  "run_id": "baseline_20260113_024535",
+  "timestamp": "2026-01-13T02:45:35.500663",
+  "config": {
+    "seed": 42,
+    "num_developers": 30,
+    "num_tasks": 200,
+    "num_steps": 100,
+    "network_type": "watts_strogatz",
+    "ai_policy": "adaptive",
+    "task_selection_policy": "pull_based",
+    "review_policy": "standard"
+  },
+  "results": {
+    "final_step": 100,
+    "throughput": 0.1,
+    "avg_lead_time": 56.5,
+    "rework_rate": 0.01,
+    "defect_rate": 0.16666666666666666,
+    "ai_usage_rate": 70.27272727272727
+  }
+}
